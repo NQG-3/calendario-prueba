@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro diciembre ❤️</title>
+
+<style>
+:root {
+  --cream: #fff8ee;
+  --pink: #f3d9d5;
+  --red: #bd6570;
+  --dark: #70464b;
+  --green: #718b75;
+  --gold: #e6bd77;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--dark);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  font-size: 15px;
+  opacity: .8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+header {
+  text-align: center;
+  padding: 45px 15px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.small-title {
+  color: var(--red);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 68px);
+  color: var(--red);
+  margin: 13px 0;
+  font-weight: normal;
+}
+
+.subtitle {
+  line-height: 1.7;
+  font-size: 16px;
+  color: #966c6d;
+}
+
+.heart {
+  color: var(--red);
+}
+
+.village {
+  position: relative;
+  max-width: 900px;
+  height: 245px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  border-radius: 35px;
+  background: linear-gradient(
+    #c9dce0 0%,
+    #e8e9df 72%,
+    #f7f1e9 72%
+  );
+  border: 5px solid white;
+  box-shadow: 0 8px 25px #9a737322;
+}
+
+.moon {
+  position: absolute;
+  top: 23px;
+  right: 15%;
+  font-size: 38px;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  font-size: 17px;
+}
+
+.house {
+  position: absolute;
+  bottom: 42px;
+  font-size: 100px;
+  filter: drop-shadow(0 5px 3px #5552);
+}
+
+.house.one {
+  left: 10%;
+}
+
+.house.two {
+  left: 38%;
+  bottom: 35px;
+  font-size: 125px;
+}
+
+.house.three {
+  right: 8%;
+}
+
+.tree {
+  position: absolute;
+  bottom: 28px;
+  font-size: 65px;
+}
+
+.tree.one { left: 2%; }
+.tree.two { right: 2%; }
+
+.village-text {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8b7773;
+}
+
+.calendar-heading {
+  text-align: center;
+  margin: 38px 15px 18px;
+}
+
+.calendar-heading h2 {
+  color: var(--red);
+  font-weight: normal;
+  font-size: 26px;
+  margin-bottom: 5px;
+}
+
+.calendar-heading p {
+  color: #a1837c;
+  font-size: 14px;
+}
+
+.calendar {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 15px 20px 45px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.door {
+  min-height: 125px;
+  position: relative;
+  border: 2px solid #e8c5bd;
+  border-radius: 20px 20px 17px 17px;
+  background: #fffdf8;
+  color: var(--dark);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e9d1c9;
+  transition: .25s;
+  font-family: Georgia, serif;
+}
+
+.door:not(:disabled):hover {
+  transform: translateY(-7px) rotate(-2deg);
+  box-shadow: 0 12px 0 #e9d1c9;
+}
+
+.door.locked {
+  cursor: pointer;
+  opacity: .82;
+  background: #e9e4dc;
+  border-color: #d7d0c6;
+  box-shadow: 0 6px 0 #d9d2c8;
+}
+
+.door.locked:hover {
+  transform: none;
+}
+
+.door.opened {
+  background: #f5dfda;
+}
+
+.door-number {
+  display: block;
+  font-size: 34px;
+  color: var(--red);
+  margin-bottom: 7px;
+}
+
+.door-icon {
+  font-size: 30px;
+}
+
+.door-label {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+  color: #987b76;
+}
+
+footer {
+  text-align: center;
+  padding: 15px 15px 45px;
+  color: #a17b78;
+  font-size: 14px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #49363a99;
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.overlay.visible {
+  display: flex;
+}
+
+.letter {
+  background: var(--cream);
+  border: 5px solid white;
+  border-radius: 25px;
+  padding: 35px 25px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 50px #33212655;
+  animation: pop .35s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.8) rotate(-4deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.letter-icon {
+  font-size: 48px;
+}
+
+.letter h2 {
+  color: var(--red);
+  font-size: 27px;
+  font-weight: normal;
+}
+
+.letter p {
+  white-space: pre-line;
+  line-height: 1.9;
+  color: #79575a;
+}
+
+.close {
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+@media(max-width: 480px) {
+  header {
+    padding-top: 30px;
+  }
+
+  .village {
+    height: 190px;
+    margin: 5px 12px;
+  }
+
+  .house {
+    font-size: 75px;
+  }
+
+  .house.two {
+    font-size: 95px;
+  }
+
+  .tree {
+    font-size: 45px;
+  }
+
+  .calendar {
+    gap: 10px;
+    padding: 12px 13px 35px;
+  }
+
+  .door {
+    min-height: 100px;
+  }
+
+  .door-number {
+    font-size: 28px;
+  }
+
+  .door-icon {
+    font-size: 25px;
+  }
+}
+
+.polaroid {
+  display: none;
+  background: white;
+  padding: 12px 12px 22px;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 290px;
+  box-shadow: 0 7px 20px #0002;
+  transform: rotate(-2deg);
+  animation: photoAppear .5s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+/* Foto especial del día 10 */
+/* Foto de cuando éramos pequeños: ajuste móvil */
+.polaroid.childhood-photo {
+  width: 100%;
+  max-width: 285px;
+  margin: 5px auto 10px;
+  padding: 9px 9px 16px;
+}
+
+.polaroid.childhood-photo img {
+  height: 340px;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.polaroid-caption {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #79575a;
+  padding-top: 15px;
+  font-size: 17px;
+}
+
+.countdown-panel {
+  display: none;
+  margin: 20px auto 5px;
+  padding: 16px 12px;
+  max-width: 330px;
+  border: 1px solid #e8c5bd;
+  border-radius: 18px;
+  background: #fffdf8;
+}
+
+.countdown-date {
+  margin: 0 0 10px;
+  color: #987b76;
+  font-size: 14px;
+}
+
+.countdown-time {
+  color: var(--red);
+  font-size: clamp(23px, 6vw, 30px);
+  letter-spacing: 1px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.countdown-hint {
+  margin: 10px 0 0;
+  color: #987b76;
+  font-size: 13px;
+}
+
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+/* Mejorar las tarjetas en móviles */
+@media (max-width: 480px) {
+
+  .overlay {
+    padding: 8px;
+    align-items: center;
+  }
+
+  .letter {
+    width: 100%;
+    max-width: 500px;
+    max-height: 94dvh;
+    overflow-y: auto;
+    padding: 18px 20px;
+    border-radius: 22px;
+  }
+
+  .letter-icon {
+    font-size: 36px;
+  }
+
+  .letter h2 {
+    font-size: 23px;
+    margin: 8px 0;
+  }
+
+  .letter p {
+    line-height: 1.6;
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .close {
+    margin-top: 8px;
+    padding: 11px 22px;
+  }
+
+  /* Foto especial del día 10 */
+  .polaroid.childhood-photo {
+    width: 100%;
+    max-width: 260px;
+    margin: 5px auto 10px;
+    padding: 9px 9px 16px;
+  }
+
+.polaroid.childhood-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+  .polaroid-caption {
+    padding-top: 9px;
+    font-size: 15px;
+  }
+
+  /* Álbum de recuerdos - día 11 */
+.photo-collage {
+  display: none;
+  width: 100%;
+  max-width: 330px;
+  margin: 15px auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.photo-collage img {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  border: 6px solid white;
+  box-shadow: 0 4px 12px #0002;
+  border-radius: 3px;
+}
+
+.photo-collage img:first-child {
+  grid-column: span 2;
+  height: 170px;
+}
+
+@media (max-width: 480px) {
+  .photo-collage {
+    max-width: 100%;
+    gap: 7px;
+    margin: 10px auto;
+  }
+
+  .photo-collage img {
+    height: 105px;
+  }
+
+  .photo-collage img:first-child {
+    height: 145px;
+  }
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<header>
+  <div class="small-title">Una pequeña sorpresa para ti</div>
+  <h1>Nuestro diciembre <span class="heart">♥</span></h1>
+
+  <div class="subtitle">
+    24 días, 24 sorpresas.<br>
+    Una historia que me encanta vivir contigo.
+  </div>
+</header>
+
+<!-- Nuestro pequeño pueblo navideño -->
+
+<div class="village">
+  <div class="moon">🌙</div>
+  <span class="star" style="top:25px;left:15%">✦</span>
+  <span class="star" style="top:65px;left:33%">✧</span>
+  <span class="star" style="top:35px;left:60%">✦</span>
+  <span class="star" style="top:85px;right:28%">✧</span>
+
+  <div class="tree one">🌲</div>
+  <div class="house one">🏠</div>
+  <div class="house two">🏡</div>
+  <div class="house three">🏠</div>
+  <div class="tree two">🎄</div>
+
+  <div class="village-text">
+    NUESTRO PEQUEÑO RINCÓN DE NAVIDAD
+  </div>
+</div>
+
+<div class="calendar-heading">
+  <h2>Un regalito para cada día 🎁</h2>
+  <p>Abre una nueva sorpresa cada día de diciembre</p>
+</div>
+
+<div class="calendar" id="calendar"></div>
+
+<footer>
+  Hecho con todo mi amor, especialmente para ti loquita.
+  <div style="font-size:25px;margin-top:12px">♥</div>
+</footer>
+
+<!-- Ventana de sorpresas -->
+
+<div class="overlay" id="overlay">
+  <div class="letter">
+    
+<div class="polaroid" id="polaroid">
+  <img id="photo" src="" alt="Un recuerdo nuestro">
+  <div class="polaroid-caption" id="photoCaption">
+    Un recuerdo contigo ❤️
+  </div>
+</div>
+
+    <div class="photo-collage" id="photoCollage">
+  <img id="collagePhoto1" src="" alt="Nuestro recuerdo 1">
+  <img id="collagePhoto2" src="" alt="Nuestro recuerdo 2">
+  <img id="collagePhoto3" src="" alt="Nuestro recuerdo 3">
+  </div>
+    
+    <div class="letter-icon" id="modalIcon">💌</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalMessage"></p>
+    <div class="countdown-panel" id="countdownPanel">
+      <p class="countdown-date" id="countdownDate"></p>
+      <div class="countdown-time" id="countdownTime">00d 00h 00m 00s</div>
+      <p class="countdown-hint" id="countdownHint">La sorpresa se desbloqueará muy pronto ❤️</p>
+    </div>
+    <button class="close" onclick="closeModal()">
+      Cerrar con un beso 🤎
+    </button>
+  </div>
+</div>
+
+<script>
+
+// MODO PREPARACIÓN:
+// Ponlo en true SOLO para probar en tu ordenador.
+// Antes de publicar en GitHub Pages, déjalo en false.
+const PREVIEW_MODE = false;
+
+// FECHAS DE APERTURA:
+// Cada posición corresponde a una puerta: posición 1 = día 1, etc.
+// Formato: "AAAA-MM-DD".
+// Puedes cambiar la fecha de cualquier puerta si ella trabaja ese día.
+// Ejemplo: para abrir la puerta 4 el 5 de diciembre, deja el día 4
+// con fecha "2026-12-05".
+const UNLOCK_DATES = [
+  "2026-12-01", // Día 1
+  "2026-12-02", // Día 2
+  "2026-12-03", // Día 3
+  "2026-12-04", // Día 4
+  "2026-12-05", // Día 5
+  "2026-12-06", // Día 6
+  "2026-12-07", // Día 7
+  "2026-12-08", // Día 8
+  "2026-12-09", // Día 9
+  "2026-12-10", // Día 10
+  "2026-12-11", // Día 11
+  "2026-12-12", // Día 12
+  "2026-12-13", // Día 13
+  "2026-12-14", // Día 14
+  "2026-12-15", // Día 15
+  "2026-12-16", // Día 16
+  "2026-12-17", // Día 17
+  "2026-12-18", // Día 18
+  "2026-12-19", // Día 19
+  "2026-12-20", // Día 20
+  "2026-12-21", // Día 21
+  "2026-12-22", // Día 22
+  "2026-12-23", // Día 23
+  "2026-12-24"  // Día 24
+];
+
+// Aquí escribiremos nuestras sorpresas
+
+const surprises = [
+  {
+    title: "¡Bienvenida a nuestro diciembre!",
+    message: "He preparado este pequeño rincón para ti princesa 👸. Cada día encontrarás algo diferente, algún recuerdo, alguna sorpresa o simplemente algo que quiero decirte. Espero que te guste. Disfruta de este diciembre. Te quiero muchísimo ❤️",
+    icon: "💌"
+  },
+
+  {
+    title: "Un recuerdo nuestro",
+    message: "Hay momentos que me gustaría poder repetir mil veces. Este es uno de ellos. A día de hoy no me creo el viaje que hicimos, pa' repetir 😙❤️",
+    icon: "📸",
+    image: "imagenes/foto2.jpg",
+    caption: "Una de mis fotos favoritas contigo ❤️"
+  },
+
+  {
+    title: "Un regalo para ti",
+    message: "Vale de 10€ para el ACTION. (no es mucho pero es un regalito)",
+    image: "imagenes/fotoaction.png",
+    caption: "jeje ☺️",
+    icon: "🎁"
+  },
+  {
+    title: "Cartitaaaa",
+    message: "Ya estamos en nuestro segundo diciembre juntos, nuestras segundas Navidades como pareja, y no sabes la ilusión que me hace poder seguir compartiendo estas fechas contigo. Ojalá este sea uno de muchísimos diciembres a tu lado, creando recuerdos, viviendo momentos bonitos y disfrutando de todas esas pequeñas cosas que hacen que estar contigo sea tan especial. He preparado este pequeño calendario para regalarte un trocito de mí cada día. Te quiero muchísimo. ❤️",
+    icon: "💌"
+  },
+  // DÍA 5
+  {
+    title: "¡A ver cuánto me conoces! 🎮",
+    message: "Hoy toca demostrar cuánto conoces a tu niño jejeje. ❤️\n\nTe dejo tres preguntitas:\n\n1. ¿Cuál dirías que es mi plan favorito cuando estoy contigo?\n\n2. ¿Qué es lo que más me gusta hacer cuando estamos juntos?\n\n3. Si pudiera repetir un día contigo, ¿cuál crees que elegiría?\n\n¡A ver cuántas aciertas! Después me cuentas tus respuestas. 😙",
+    icon: "🎮"
+  },
+
+  // DÍA 6
+  {
+    title: "Nuestra banda sonora 🎵",
+    message: "Hay canciones que, sin darte cuenta, terminan teniendo nombre y apellido. Y esta siempre me va a recordar a ti. ❤️\n\nBIRDS OF A FEATHER\n\nCada vez que la escuche, me acordaré de nosotros, de nuestros momentos y de lo bonito que es compartir mi vida contigo. \n\nSé que no es una canción que escuchemos mucho ya que es lenta y yo almenos la tengo más quemada jeje, pero te puedo decir que esa junto a 'No puedo vivir sin ti' son las que más me representan y me hacen pensar en ti. 💘",
+    icon: "🎵"
+  },
+
+  // DÍA 7
+    {
+    title: "Cuando éramos pequeñitos 🧸",
+    message: "Quién nos iba a decir que aquellos dos niños que se conocieron hace tantos años acabarían compartiendo tantas cosas.\n\nMe hace mucha ilusión pensar en todo lo que hemos vivido y en todo lo que todavía nos queda por vivir.\n\nQué suerte haber coincidido contigo y qué suerte poder seguir eligiéndote cada día. ❤️",
+    icon: "🧸",
+    image: "imagenes/foto5.jpg",
+    caption: "Desde pequeñitos hasta hoy ❤️"
+  },
+
+
+  // DÍA 8
+  {
+    title: "Cinco cosas que adoro de ti ❤️",
+    message: "1. Tu sonrisa, incluso cuando no te das cuenta.\n\n2. La forma en la que consigues hacerme reír.\n\n3. Lo bien que me siento cuando estoy contigo.\n\n4. Tus tonterías y lo personaje que eres jeje.\n\n5. Que incluso un día normal se convierte en un día especial si estoy contigo.\n\nY podría seguir hasta llenar los 24 días jajaja. Te quiero muchísimo. ❤️",
+    icon: "❤️"
+  },
+
+  // DÍA 9
+
+  {
+  title: "Nuestro pequeño álbum 📸",
+  message: "A veces me pongo a mirar nuestras fotos y me doy cuenta de la cantidad de momentos bonitos que hemos ido acumulando.\n\nCada foto guarda una historia, una risa, un viaje o algún momento que seguramente en su día parecía uno más, pero que ahora me encanta recordar.\n\nY lo mejor es pensar que todavía nos quedan muchísimas fotos por hacer, sitios por conocer y recuerdos por crear.\n\nNo sé cuál será nuestra próxima foto favorita, pero sí sé con quién quiero seguir llenando mi galería. Contigo, siempre. ❤️",
+  icon: "📸",
+images: [
+  "imagenes/foto11-8.jpg",
+  "imagenes/foto11-5.jpg",
+  "imagenes/foto11-9.jpg"
+]
+},
+
+  // DÍA 10
+  {
+    title: "¡Tienes una cita pendiente! 🎟️",
+    message: "Este vale te da derecho a una cita organizada por mí. 😏❤️\n\nTú solo tienes que elegir el día y dejarte llevar.\n\nYo me encargo del plan, de los detalles y de intentar que sea uno de esos días que recordemos con una sonrisa.\n\nVale por una cita contigo. ¡Sin fecha de caducidad! ❤️",
+    icon: "🎟️"
+  },
+// DÍA 11
+{
+  title: "10 cosas que quiero vivir contigo 🤎",
+  message: "Hay muchísimas cosas que quiero hacer contigo, y estas son solo algunas de ellas. 🥰\n\n1. Viajar a muchísimos países y conocer sitios que todavía ni imaginamos. 🌍\n\n2. Volver a París (Disney jejeje) y descubrir juntos ciudades nuevas. 🗼\n\n3. Hacer una escapada improvisada sin saber dónde acabaremos. 🚗\n\n4. Pasar muchísimas Navidades juntos y crear nuestras propias tradiciones. 🎄\n\n5. Tener mil noches de películas, mantita y abrazos. 🍿\n\n6. Tener un hogar nuestro, lleno de recuerdos y momentos felices. 🏡\n\n7. Probar experiencias nuevas y hacer cosas que nunca hayamos hecho. 🎢\n\n8. Celebrar todos nuestros cumpleaños y aniversarios juntos. 🎂\n\n9. Cumplir nuestros sueños, grandes o pequeños, apoyándonos siempre. ✨\n\n10. Mirar atrás dentro de muchos años y pensar en todo lo bonito que hemos vivido. 😙\n\nY si te soy sincero, podría hacer una lista infinita, porque no se trata solo de los viajes o de los planes que hagamos.\n\nSe trata de que quiero vivirlos contigo.\n\nMi plan favorito para el futuro sigue siendo que estés en él. 🤎",
+  icon: "😍"
+},
+  
+
+];
+
+const icons = [
+  "💌","📸","🎁","💘","🎮","🎵",
+  "🧸","💖","🤎","🎟️","🌍","💝",
+  "🌟","📷","💌","🎁","🎮","🎶",
+  "❤️","✨","🎄","💗","💌","🎁"
+];
+
+const calendar = document.getElementById("calendar");
+let countdownInterval = null;
+
+function getUnlockDate(day) {
+  const dateText = UNLOCK_DATES[day - 1];
+  if (!dateText) return null;
+
+  const [year, month, date] = dateText.split("-").map(Number);
+  return new Date(year, month - 1, date, 0, 0, 0);
+}
+
+function formatUnlockDate(day) {
+  const date = getUnlockDate(day);
+  if (!date) return "fecha pendiente";
+
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long"
+  }).format(date);
+}
+
+function isUnlocked(day) {
+  // En modo preparación puedes abrir todas las puertas para probarlas.
+  if (PREVIEW_MODE) return true;
+
+  const unlockDate = getUnlockDate(day);
+  if (!unlockDate) return false;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return today >= unlockDate;
+}
+
+function createCalendar() {
+  // Evita duplicar las puertas si el calendario se actualiza al llegar la hora.
+  calendar.innerHTML = "";
+
+  for (let day = 1; day <= 24; day++) {
+    const unlocked = isUnlocked(day);
+    const button = document.createElement("button");
+
+    button.className = unlocked ? "door" : "door locked";
+    button.disabled = false;
+
+    button.innerHTML = `
+      <span class="door-number">${day}</span>
+      <span class="door-icon">
+        ${unlocked ? icons[day - 1] : "🔒"}
+      </span>
+      <span class="door-label">
+        ${unlocked ? "Abrir regalo" : "Se abre el " + formatUnlockDate(day)}
+      </span>
+    `;
+
+    button.addEventListener("click", () => {
+      if (isUnlocked(day)) {
+        openDay(day);
+      } else {
+        openLockedDay(day);
+      }
+    });
+
+    calendar.appendChild(button);
+  }
+}
+
+function stopCountdown() {
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+}
+
+function openLockedDay(day) {
+  stopCountdown();
+
+  const unlockDate = getUnlockDate(day);
+  if (!unlockDate) return;
+
+  document.getElementById("polaroid").style.display = "none";
+  document.getElementById("photo").src = "";
+  document.getElementById("modalIcon").textContent = "🔒";
+  document.getElementById("modalTitle").textContent = `¡Todavía no, día ${day}!`;
+  document.getElementById("modalMessage").textContent =
+    "Esta sorpresita aún está guardada. ¡Un poquito de paciencia, que ya queda menos! ❤️";
+
+  const panel = document.getElementById("countdownPanel");
+  panel.style.display = "block";
+  document.getElementById("countdownDate").textContent =
+    `Se desbloquea el ${formatUnlockDate(day)} a las 00:00`;
+
+  const timeElement = document.getElementById("countdownTime");
+  const hintElement = document.getElementById("countdownHint");
+
+  function updateCountdown() {
+    const remaining = unlockDate.getTime() - Date.now();
+
+    if (remaining <= 0) {
+      stopCountdown();
+      timeElement.textContent = "¡Ya está disponible! 🎁";
+      hintElement.textContent = "Cierra esta ventanita y vuelve a tocar la puerta ❤️";
+      createCalendar();
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    timeElement.textContent =
+      `${days}d ${String(hours).padStart(2, "0")}h ` +
+      `${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+  }
+
+  updateCountdown();
+  if (!isUnlocked(day)) {
+    countdownInterval = setInterval(updateCountdown, 1000);
+  }
+
+  document.getElementById("overlay").classList.add("visible");
+}
+
+function openDay(day) {
+  // Seguridad adicional: no abrir una puerta antes de su fecha.
+  if (!isUnlocked(day)) {
+    openLockedDay(day);
+    return;
+  }
+
+  stopCountdown();
+  document.getElementById("countdownPanel").style.display = "none";
+
+  const surprise = surprises[day - 1] || {
+    title: "Una sorpresa para ti",
+    message: "Estoy preparando algo muy especial para este día. Te quiero ❤️",
+    icon: "🎀"
+  };
+
+  document.getElementById("modalTitle").textContent = surprise.title;
+  document.getElementById("modalMessage").textContent = surprise.message;
+  document.getElementById("modalIcon").textContent = surprise.icon;
+
+  const polaroid = document.getElementById("polaroid");
+  const photo = document.getElementById("photo");
+  const caption = document.getElementById("photoCaption");
+  polaroid.classList.toggle("childhood-photo", day === 7);
+
+const collage = document.getElementById("photoCollage");
+
+if (surprise.images) {
+  polaroid.style.display = "none";
+  photo.src = "";
+
+  const collagePhotos = [
+    document.getElementById("collagePhoto1"),
+    document.getElementById("collagePhoto2"),
+    document.getElementById("collagePhoto3")
+  ];
+
+  collagePhotos.forEach((img, index) => {
+    img.src = surprise.images[index] || "";
+  });
+
+  collage.style.display = "grid";
+
+} else {
+  collage.style.display = "none";
+
+  document.getElementById("collagePhoto1").src = "";
+  document.getElementById("collagePhoto2").src = "";
+  document.getElementById("collagePhoto3").src = "";
+
+  if (surprise.image) {
+    photo.src = surprise.image;
+    caption.textContent = surprise.caption || "Un recuerdo contigo ❤️";
+    polaroid.style.display = "block";
+  } else {
+    polaroid.style.display = "none";
+    photo.src = "";
+  }
+}
+
+  document.getElementById("overlay").classList.add("visible");
+}
+
+function closeModal() {
+  stopCountdown();
+  document.getElementById("overlay").classList.remove("visible");
+}
+
+// Cerrar tocando fuera de la carta
+
+document.getElementById("overlay").addEventListener("click", e => {
+  if (e.target.id === "overlay") closeModal();
+});
+
+// Nieve animada
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 30; i++) {
+  const flake = document.createElement("span");
+  flake.className = "flake";
+  flake.textContent = "❄";
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.animationDuration = (5 + Math.random() * 9) + "s";
+  flake.style.animationDelay = (-Math.random() * 10) + "s";
+  flake.style.fontSize = (8 + Math.random() * 12) + "px";
+
+  snow.appendChild(flake);
+}
+
+createCalendar();
+
+</script>
+
+</body>
+</html>
